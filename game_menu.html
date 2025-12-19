@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог игр | Игропоиск</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #00D4FF;
+            --dark: #1A1A2E;
+            --darker: #0F0F1B;
+            --light: #F8F9FA;
+            --gray: #8A8A9D;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav a:hover {
+            color: var(--accent);
+        }
+
+        .nav a.active {
+            color: var(--accent);
+        }
+
+        .nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Games Hero Section */
+        .games-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .games-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(15, 15, 27, 0.9), rgba(26, 26, 46, 0.95)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .games-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .games-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .games-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* Games Filter */
+        .games-filter {
+            padding: 2rem 0;
+            background: rgba(15, 15, 27, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--accent);
+            border-color: var(--primary);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .select-box {
+            position: relative;
+        }
+
+        .select-box select {
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-family: 'Rubik', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            appearance: none;
+            padding-right: 40px;
+            min-width: 150px;
+        }
+
+        .select-box select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .select-box::after {
+            content: '▼';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            pointer-events: none;
+            font-size: 0.8rem;
+        }
+
+        /* Games Grid */
+        .games-grid-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .game-card:hover .game-image img {
+            transform: scale(1.1);
+        }
+
+        .game-discount {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: var(--light);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .game-rating {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #FFD700;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .game-content {
+            padding: 1.5rem;
+        }
+
+        .game-genres {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .game-genre {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .game-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .game-platforms {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .game-platform {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .game-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .game-price.old {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin-right: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: var(--light);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--gray);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Featured Games */
+        .featured-games {
+            padding: 80px 0;
+            background: rgba(15, 15, 27, 0.8);
+        }
+
+        .featured-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 400px;
+        }
+
+        .featured-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .featured-slide.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .featured-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            position: relative;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 3rem;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .featured-badge {
+            background: var(--secondary);
+            color: var(--light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .featured-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+
+        .slider-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            z-index: 3;
+        }
+
+        .slider-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--light);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            z-index: 3;
+            position: relative;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .page-btn:hover {
+            background: rgba(108, 99, 255, 0.2);
+        }
+
+        .page-btn.active {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            color: var(--light);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .filter-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .filter-controls {
+                justify-content: flex-start;
+            }
+            
+            .featured-content {
+                padding: 2rem;
+            }
+            
+            .featured-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .games-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .featured-slider {
+                height: 300px;
+            }
+            
+            .featured-title {
+                font-size: 1.8rem;
+            }
+            
+            .featured-description {
+                font-size: 1rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Игропоиск</a>
+                <nav class="nav">
+                    <a href="#" class="active">Игры</a>
+                    <a href="#">Новости</a>
+                    <a href="#">Команды</a>
+                    <a href="#">Магазин</a>
+                </nav>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Games Hero Section -->
+    <section class="games-hero">
+        <div class="container">
+            <div class="games-hero-content">
+                <h1>Каталог игр</h1>
+                <p>Откройте для себя тысячи игр во всех жанрах. Находите новые хиты, классику и скрытые жемчужины</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Filter -->
+    <section class="games-filter">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-tabs">
+                    <div class="filter-tab active">Все игры</div>
+                    <div class="filter-tab">Новинки</div>
+                    <div class="filter-tab">Бесплатные</div>
+                    <div class="filter-tab">Популярные</div>
+                    <div class="filter-tab">RPG</div>
+                    <div class="filter-tab">Экшен</div>
+                    <div class="filter-tab">Стратегии</div>
+                    <div class="filter-tab">Инди</div>
+                </div>
+                <div class="filter-controls">
+                    <div class="select-box">
+                        <select id="sort-by">
+                            <option value="popular">По популярности</option>
+                            <option value="newest">Сначала новые</option>
+                            <option value="price-low">Сначала дешевые</option>
+                            <option value="price-high">Сначала дорогие</option>
+                            <option value="rating">По рейтингу</option>
+                        </select>
+                    </div>
+                    <div class="select-box">
+                        <select id="platform">
+                            <option value="all">Все платформы</option>
+                            <option value="pc">PC</option>
+                            <option value="ps5">PlayStation 5</option>
+                            <option value="xbox">Xbox Series X</option>
+                            <option value="switch">Nintendo Switch</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games -->
+    <section class="featured-games">
+        <div class="container">
+            <h2 class="section-title">Рекомендуем</h2>
+            <div class="featured-slider">
+                <!-- Slide 1 -->
+                <div class="featured-slide active">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Cyberpunk 2077">
+                    </div>
+                    <div class="featured-content">
+                        <div class="featured-badge">Игра месяца</div>
+                        <h3 class="featured-title">Cyberpunk 2077</h3>
+                        <p class="featured-description">Откройте для себя мир будущего в масштабной RPG от создателей The Witcher. Создайте своего персонажа и станьте легендой Найт-Сити.</p>
+                        <a href="game-cyberpunk.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="featured-slide">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="The Witcher 3">
+                    </div>
+                    <div class="featured-content">
+                        <div class="featured-badge">Бестселлер</div>
+                        <h3 class="featured-title">The Witcher 3: Wild Hunt</h3>
+                        <p class="featured-description">Вас ждет эпическое приключение в мире темного фэнтези. Станьте Геральтом из Ривии, охотником на чудовищ, и найдите пропавшую Цири.</p>
+                        <a href="game-witcher.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="featured-slide">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Elden Ring">
+                    </div>
+                    <div class="featured-content">
+                        <div class="featured-badge">Новинка</div>
+                        <h3 class="featured-title">Elden Ring</h3>
+                        <p class="featured-description">От создателей Dark Souls и Джорджа Мартина. Исследуйте открытый мир Межземья, сражайтесь с могущественными врагами и станьте Повелителем Колец.</p>
+                        <a href="game-elden-ring.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="slider-btn prev">‹</button>
+                    <button class="slider-btn next">›</button>
+                </div>
+                
+                <div class="slider-dots">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="games-grid-section">
+        <div class="container">
+            <h2 class="section-title">Все игры</h2>
+            <div class="games-grid">
+                <!-- Game Card 1 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cyberpunk 2077">
+                        <div class="game-discount">-25%</div>
+                        <div class="game-rating">★ 4.8</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">RPG</span>
+                            <span class="game-genre">Экшен</span>
+                            <span class="game-genre">Открытый мир</span>
+                        </div>
+                        <h3 class="game-title">Cyberpunk 2077</h3>
+                        <p class="game-description">Приключенческая ролевая игра, действие которой происходит в мегаполисе Найт-Сити.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS5</span>
+                                <span class="game-platform">XBOX</span>
+                            </div>
+                            <div class="game-price">
+                                <span class="game-price old">₽2999</span>
+                                <span class="game-price">₽2249</span>
+                            </div>
+                        </div>
+                        <a href="game-cyberpunk.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 2 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="The Witcher 3">
+                        <div class="game-rating">★ 4.9</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">RPG</span>
+                            <span class="game-genre">Фэнтези</span>
+                            <span class="game-genre">Приключения</span>
+                        </div>
+                        <h3 class="game-title">The Witcher 3: Wild Hunt</h3>
+                        <p class="game-description">Эпическая RPG о ведьмаке Геральте из Ривии в мире темного фэнтези.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS5</span>
+                                <span class="game-platform">XBOX</span>
+                                <span class="game-platform">Switch</span>
+                            </div>
+                            <div class="game-price">₽1999</div>
+                        </div>
+                        <a href="game-witcher.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 3 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Elden Ring">
+                        <div class="game-discount">-15%</div>
+                        <div class="game-rating">★ 4.7</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">RPG</span>
+                            <span class="game-genre">Экшен</span>
+                            <span class="game-genre">Фэнтези</span>
+                        </div>
+                        <h3 class="game-title">Elden Ring</h3>
+                        <p class="game-description">Открытый мир, созданный в сотрудничестве с Хидэтакой Миядзаки и Джорджем Мартином.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS5</span>
+                                <span class="game-platform">XBOX</span>
+                            </div>
+                            <div class="game-price">
+                                <span class="game-price old">₽3999</span>
+                                <span class="game-price">₽3399</span>
+                            </div>
+                        </div>
+                        <a href="game-elden-ring.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 4 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Red Dead Redemption 2">
+                        <div class="game-rating">★ 4.8</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">Экшен</span>
+                            <span class="game-genre">Приключения</span>
+                            <span class="game-genre">Вестерн</span>
+                        </div>
+                        <h3 class="game-title">Red Dead Redemption 2</h3>
+                        <p class="game-description">Эпическая история о жизни банды Ван дер Линде на американском Диком Западе.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS4</span>
+                                <span class="game-platform">XBOX</span>
+                            </div>
+                            <div class="game-price">₽2499</div>
+                        </div>
+                        <a href="game-red-dead.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 5 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Valorant">
+                        <div class="game-rating">★ 4.5</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">Шутер</span>
+                            <span class="game-genre">Мультиплеер</span>
+                            <span class="game-genre">Экшен</span>
+                        </div>
+                        <h3 class="game-title">Valorant</h3>
+                        <p class="game-description">Тактический шутер от первого лица с уникальными персонажами-агентами.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                            </div>
+                            <div class="game-price">Бесплатно</div>
+                        </div>
+                        <a href="game-valorant.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 6 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Minecraft">
+                        <div class="game-rating">★ 4.9</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">Песочница</span>
+                            <span class="game-genre">Выживание</span>
+                            <span class="game-genre">Приключения</span>
+                        </div>
+                        <h3 class="game-title">Minecraft</h3>
+                        <p class="game-description">Стройте, исследуйте и выживайте в бесконечном мире из блоков.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS4</span>
+                                <span class="game-platform">XBOX</span>
+                                <span class="game-platform">Switch</span>
+                                <span class="game-platform">Мобильные</span>
+                            </div>
+                            <div class="game-price">₽1999</div>
+                        </div>
+                        <a href="game-minecraft.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 7 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Fortnite">
+                        <div class="game-rating">★ 4.3</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">Баттл-рояль</span>
+                            <span class="game-genre">Экшен</span>
+                            <span class="game-genre">Мультиплеер</span>
+                        </div>
+                        <h3 class="game-title">Fortnite</h3>
+                        <p class="game-description">Королевская битва на 100 игроков со строительством и уникальным геймплеем.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS5</span>
+                                <span class="game-platform">XBOX</span>
+                                <span class="game-platform">Switch</span>
+                                <span class="game-platform">Мобильные</span>
+                            </div>
+                            <div class="game-price">Бесплатно</div>
+                        </div>
+                        <a href="game-fortnite.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 8 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="God of War">
+                        <div class="game-discount">-20%</div>
+                        <div class="game-rating">★ 4.9</div>
+                    </div>
+                    <div class="game-content">
+                        <div class="game-genres">
+                            <span class="game-genre">Экшен</span>
+                            <span class="game-genre">Приключения</span>
+                            <span class="game-genre">Мифология</span>
+                        </div>
+                        <h3 class="game-title">God of War (2018)</h3>
+                        <p class="game-description">Кратос и его сын Атрей отправляются в опасное путешествие по миру скандинавских мифов.</p>
+                        <div class="game-meta">
+                            <div class="game-platforms">
+                                <span class="game-platform">PC</span>
+                                <span class="game-platform">PS4</span>
+                                <span class="game-platform">PS5</span>
+                            </div>
+                            <div class="game-price">
+                                <span class="game-price old">₽3499</span>
+                                <span class="game-price">₽2799</span>
+                            </div>
+                        </div>
+                        <a href="game-god-of-war.html" class="btn btn-primary">Подробнее об игре</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">Игропоиск</div>
+                    <p>Ведущая платформа для геймеров, где вы найдёте всё для идеального игрового опыта</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Игры</h4>
+                    <ul>
+                        <li><a href="#">Новинки</a></li>
+                        <li><a href="#">Популярные</a></li>
+                        <li><a href="#">Бесплатные</a></li>
+                        <li><a href="#">Скоро выйдут</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Сообщество</a></li>
+                        <li><a href="#">Форум</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="#">support@igropoisk.ru</a></li>
+                        <li><a href="#">+7 (495) 123-45-67</a></li>
+                        <li><a href="#">Москва, ул. Геймерская, 15</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Игропоиск. Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('.nav');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            nav.style.flexDirection = 'column';
+            nav.style.position = 'absolute';
+            nav.style.top = '100%';
+            nav.style.left = '0';
+            nav.style.right = '0';
+            nav.style.background = 'var(--dark)';
+            nav.style.padding = '2rem';
+            nav.style.gap = '1.5rem';
+        });
+
+        // Фильтрация игр
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Слайдер
+        const slides = document.querySelectorAll('.featured-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            // Скрываем все слайды
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                slide.style.opacity = '0';
+                slide.style.zIndex = '1';
+            });
+            
+            // Скрываем все точки
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Показываем текущий слайд
+            slides[n].classList.add('active');
+            slides[n].style.opacity = '1';
+            slides[n].style.zIndex = '2';
+            
+            // Активируем текущую точку
+            dots[n].classList.add('active');
+            
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) next = 0;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            let prev = currentSlide - 1;
+            if (prev < 0) prev = slides.length - 1;
+            showSlide(prev);
+        }
+
+        // Автопрокрутка слайдера
+        let slideInterval = setInterval(nextSlide, 5000);
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Обработчики событий
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetInterval();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetInterval();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                showSlide(slideIndex);
+                resetInterval();
+            });
+        });
+
+        // Пагинация
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Инициализация слайдера
+        showSlide(0);
+    </script>
+</body>
+</html>
